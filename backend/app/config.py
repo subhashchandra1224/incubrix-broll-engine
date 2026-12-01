@@ -81,11 +81,18 @@ class Settings(BaseSettings):
     footage_fallback_providers: str = ""
     safety_provider: str = "mock"
 
+    # --- Real provider settings ---
+    # flite TTS voice: slt (US female), kal (US male), awb (Scottish), rms (US male)
+    flite_voice: str = "slt"
+
     # --- Provider credentials (all optional; never commit real values) ---
     openai_api_key: Optional[str] = None
     anthropic_api_key: Optional[str] = None
     pexels_api_key: Optional[str] = None
     pixabay_api_key: Optional[str] = None
+
+    # --- Flite TTS ---
+    flite_voice: str = "slt"  # Available: slt (female), kal (male), awb (scottish), rms (male US)
 
     # --- Input limits ---
     max_audio_duration_seconds: int = 600  # 10 minutes

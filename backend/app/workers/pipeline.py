@@ -34,10 +34,10 @@ from app.services.segmentation import validate_coverage
 from app.services.timeline_service import build_timeline, write_timeline
 
 log = logging.getLogger(__name__)
-settings = get_settings()
 
 
 def run_pipeline(job, progress) -> dict:
+    settings = get_settings()
     log.info("Phase 6 pipeline: job %s", job.id)
     request = job.request or {}
     avoid = request.get("avoid") or []
@@ -220,6 +220,7 @@ def _resolve_media(request: dict, transcript, plan: list[dict], job_id: str) -> 
     """
     from app.utils.fixtures import generate_fixtures, DEFAULT_SCENE_DURATIONS
 
+    settings = get_settings()
     out_dir = os.path.join(settings.storage_local_root, "jobs", job_id)
     os.makedirs(out_dir, exist_ok=True)
 
@@ -243,6 +244,26 @@ def _resolve_media(request: dict, transcript, plan: list[dict], job_id: str) -> 
                 fix_idx += 1
         return fixtures.narration_path, out_dir, True
 
+    # For each plan entry that has a clip with a download_url but no video_path,
+    # download the clip to out_dir and set video_path.
+    from app.utils.ffmpeg import download_clip
+    clips_dir = os.path.join(out_dir, "clips")
+    os.makedirs(clips_dir, exist_ok=True)
+    for i, entry in enumerate(plan):
+        clip = entry.get("clip")
+        if clip is None:
+            continue
+        if clip.get("video_path"):  # already set (e.g. mock fixture)
+            continue
+        download_url = clip.get("download_url") or clip.get("licence", {}).get("download_url")
+        if not download_url:
+            continue
+        dest = os.path.join(clips_dir, f"clip_{i:03d}.mp4")
+        try:
+            download_clip(download_url, dest)
+            clip["video_path"] = dest
+        except Exception as exc:
+            log.warning("Could not download clip for scene %s: %s", entry.get("scene_id"), exc)
     return audio_path, out_dir, False
 
 

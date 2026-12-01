@@ -32,12 +32,18 @@ def _from_script(request: dict) -> tuple[Transcript, float, str]:
     tts = get_tts_provider()
     text = request["script"]
     synth = tts.synthesize(text, request.get("voice"))
-    return (
-        Transcript(text=text, words=synth.words, duration=synth.duration,
-                   provider=tts.name, test_data=synth.test_data),
-        synth.duration,
-        "script",
+    transcript = Transcript(
+        text=text,
+        words=synth.words,
+        duration=synth.duration,
+        provider=tts.name,
+        test_data=synth.test_data,
     )
+    # Carry the real audio path from TTS onto the transcript so the pipeline
+    # can skip fixture generation.
+    if synth.audio_path:
+        transcript.audio_path = synth.audio_path
+    return transcript, synth.duration, "script"
 
 
 def _from_audio(request: dict) -> tuple[Transcript, float, str]:
@@ -58,9 +64,10 @@ def _from_scenes(request: dict) -> tuple[Transcript, float, str]:
             words.append(WordTiming(text=w.text, start=round(w.start + offset, 3),
                                     end=round(w.end + offset, 3), test_data=w.test_data))
         offset += synth.duration
+    test_data_flag = all(w.test_data for w in words) if words else True
     return (
         Transcript(text=full_text, words=words, duration=round(offset, 3),
-                   provider=tts.name, test_data=True),
+                   provider=tts.name, test_data=test_data_flag),
         round(offset, 3),
         "scenes",
     )

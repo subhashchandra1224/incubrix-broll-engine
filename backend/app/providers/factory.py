@@ -53,6 +53,20 @@ try:
 except ImportError:
     pass
 
+# Register flite TTS only when FFmpeg with libflite is available; fail cleanly otherwise.
+try:
+    from app.providers.flite_tts import FliteTTS
+    _TTS["flite"] = FliteTTS
+except ImportError:
+    pass
+
+# Register pexels footage provider only when available; fail cleanly otherwise.
+try:
+    from app.providers.pexels_footage import PexelsFootage
+    _FOOTAGE["pexels"] = PexelsFootage
+except ImportError:
+    pass
+
 
 def _select(registry: dict, name: str, kind: str):
     cls = registry.get(name)
@@ -70,7 +84,11 @@ def get_stt_provider(name: str | None = None) -> STTProvider:
 
 
 def get_tts_provider(name: str | None = None) -> TTSProvider:
-    return _select(_TTS, name or get_settings().tts_provider, "TTS")
+    n = name or get_settings().tts_provider
+    if n == "flite" and "flite" in _TTS:
+        from app.providers.flite_tts import FliteTTS
+        return FliteTTS(voice=get_settings().flite_voice)
+    return _select(_TTS, n, "TTS")
 
 
 def get_scene_provider(name: str | None = None) -> SceneUnderstandingProvider:
@@ -82,6 +100,16 @@ def get_embeddings_provider(name: str | None = None) -> EmbeddingsProvider:
 
 
 def get_footage_provider(name: str) -> FootageProvider:
+    if name == "pexels" and "pexels" in _FOOTAGE:
+        key = get_settings().pexels_api_key
+        if not key:
+            from app.api.errors import ProviderNotConfiguredError
+            raise ProviderNotConfiguredError(
+                "PEXELS_API_KEY is not set. Add it to your .env file.",
+                {"provider": "pexels"},
+            )
+        from app.providers.pexels_footage import PexelsFootage
+        return PexelsFootage(api_key=key)
     return _select(_FOOTAGE, name, "Footage")
 
 

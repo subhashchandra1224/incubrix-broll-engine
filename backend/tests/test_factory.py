@@ -36,7 +36,7 @@ def test_unknown_provider_raises_not_configured():
     with pytest.raises(ProviderNotConfiguredError):
         factory.get_stt_provider("openai")
     with pytest.raises(ProviderNotConfiguredError):
-        factory.get_footage_provider("pexels")
+        factory.get_footage_provider("getty")
     # error code is UPPER_SNAKE
     with pytest.raises(ProviderNotConfiguredError) as ei:
         factory.get_tts_provider("elevenlabs")

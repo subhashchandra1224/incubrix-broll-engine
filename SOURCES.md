@@ -63,6 +63,7 @@ an external subprocess — the binary is not linked into the application code.
 | Commercial use | Permitted when used as an external tool; full-build GPL libraries are not linked into our application |
 | FFprobe | Ships with FFmpeg; used for codec/resolution/fps/duration/drift validation |
 | imageio-ffmpeg | 0.8.1, BSD-2-Clause — Python package that bundles a static FFmpeg binary; used as a fallback when system FFmpeg is not in PATH |
+| libflite | BSD-like (CMU Flite) | Used via FFmpeg lavfi filter (`-f lavfi -i "flite=text='...'"`) ; statically linked in the Gyan.dev full build; not linked in application code | Commercial use permitted |
 
 ## TTS candidates evaluated for the live demo
 
@@ -77,6 +78,7 @@ test path remains mock TTS only.
 | Google Cloud Text-to-Speech (official API) | Google Cloud Platform ToS permits commercial use with an API key. Neural voices ~$4–16/1M chars; free tier 500K chars/month. | Permitted with a Google Cloud API key | Yes (Google Cloud API key) | ~$4–$16/1M chars | **Pending verification** — accepted in principle; wire as `google-cloud-tts` adapter when key is configured and terms confirmed |
 | Coqui TTS (open-source, local) | Mozilla Public License 2.0 (MPL-2.0) for the library. Some model weights are CC BY-SA 4.0 (non-commercial for derivatives). **Verify model licence before using any specific model.** | MPL-2.0 permits commercial use of the library; model licence is per-model | No key required (local) | Compute cost only | **Pending verification** — accepted in principle for local/offline use; must verify model licence per-model before enabling |
 | `pyttsx3` (offline, OS TTS) | MIT; uses OS-bundled TTS (SAPI5 on Windows, espeak on Linux) | Permitted; quality is low | No | Free | **Pending** — low-quality fallback; not suitable for production demo |
+| libflite (via FFmpeg `-f lavfi -i "flite=text='...':voice=slt"`) | BSD-like (CMU Flite). The flite library is statically linked in the Gyan.dev FFmpeg build under its own BSD-style licence. Used as an external binary invocation (no linking in application code). | Yes | No (uses FFmpeg binary in PATH) | Free | **ENABLED** — wired as 'flite' TTS provider in Phase 10 |
 
 **Recommendation:** Coqui TTS (coqui-ai/TTS on GitHub) is the strongest candidate for a local, no-key TTS adapter.
 
@@ -119,6 +121,11 @@ provider is wired until its commercial-use terms are verified and recorded
 here. For every selected clip the system records: provider name, asset id,
 source URL, download URL / stored reference, licence name, licence URL,
 attribution, commercial-use permission, AI-generated flag, and selection reason.
+
+| Provider | Licence | Commercial use | API key required | Cost | Status |
+|---|---|---|---|---|---|
+| mock | internal-test-asset / mock-licence | Test only (test_data=True) | No | Free | Default for all tests |
+| Pexels | [Pexels Licence](https://www.pexels.com/license/) — commercial use permitted with attribution | Yes | Yes (PEXELS_API_KEY) | Free (rate-limited) | **ENABLED** — wired as 'pexels' footage provider in Phase 10 |
 
 ## Datasets and media sources
 

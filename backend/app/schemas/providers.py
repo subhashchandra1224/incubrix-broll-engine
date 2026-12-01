@@ -22,6 +22,7 @@ class Transcript(BaseModel):
     duration: float
     provider: str
     test_data: bool = True
+    audio_path: str | None = None
 
 
 class SynthesisResult(BaseModel):

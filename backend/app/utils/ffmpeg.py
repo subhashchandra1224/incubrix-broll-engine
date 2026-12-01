@@ -314,3 +314,36 @@ def generate_silent_audio(out_path: str, duration: float, timeout: int = 30) -> 
         str(out_path),
     ]
     _run(cmd, timeout=timeout, label="generate_silent_audio")
+
+
+def download_clip(url: str, dest_path: str, *, timeout: int = 60, max_bytes: int = 500 * 1024 * 1024) -> None:
+    """Download a video URL to dest_path with timeout and size limit.
+
+    Args:
+        url: HTTP/HTTPS URL to download.
+        dest_path: Absolute local path to write the file to.
+        timeout: Connection and read timeout in seconds.
+        max_bytes: Maximum allowed file size (default 500 MB).
+    """
+    import urllib.request
+    import urllib.error
+    req = urllib.request.Request(url, headers={"User-Agent": "broll-engine/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+            received = 0
+            with open(dest_path, "wb") as fh:
+                while True:
+                    chunk = resp.read(65536)
+                    if not chunk:
+                        break
+                    received += len(chunk)
+                    if received > max_bytes:
+                        raise RuntimeError(
+                            f"download_clip: response exceeds {max_bytes} bytes for {url!r}"
+                        )
+                    fh.write(chunk)
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"download_clip HTTP {e.code} for {url!r}: {e.reason}") from e
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"download_clip failed for {url!r}: {e.reason}") from e
