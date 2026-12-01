@@ -57,7 +57,9 @@ def select_clip(scene: Scene, used_ids: set[str], avoid: list[str]) -> ClipSelec
             lic = best_clip.licence
             selected = SelectedClip(
                 asset_id=best_clip.asset_id, provider=best_clip.provider,
-                source_url=lic.source_url, local_path=lic.local_path,
+                source_url=lic.source_url,
+                download_url=lic.download_url,   # carry through for the renderer
+                local_path=lic.local_path,
                 license_name=lic.license_name, license_url=lic.license_url,
                 attribution=lic.attribution, commercial_use=lic.commercial_use,
                 ai_generated=lic.ai_generated, test_data=best_clip.test_data,

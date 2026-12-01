@@ -76,6 +76,7 @@ class SelectedClip(BaseModel):
     asset_id: str
     provider: str
     source_url: str
+    download_url: str | None = None   # direct video download URL (used by the renderer)
     local_path: str | None = None
     license_name: str
     license_url: str

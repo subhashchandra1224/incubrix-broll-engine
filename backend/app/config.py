@@ -11,16 +11,24 @@ typed `Settings` object used everywhere via `get_settings()`.
 """
 from __future__ import annotations
 
+import os
+
 from functools import lru_cache
 from typing import Optional
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+# Resolve .env path relative to this file so it works regardless of cwd.
+# backend/app/config.py -> backend/app -> backend -> project root -> .env
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_ROOT = os.path.dirname(os.path.dirname(_HERE))   # project root (INC/)
+_ENV_FILE = os.path.join(_ROOT, ".env")            # INC/.env
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=_ENV_FILE,
         env_file_encoding="utf-8",
         case_sensitive=False,  # ENVIRONMENT / Environment / environment all map to `environment`
         extra="ignore",  # ignore unknown env vars (e.g. set by the shell/IDE)
