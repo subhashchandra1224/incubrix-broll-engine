@@ -67,6 +67,13 @@ try:
 except ImportError:
     pass
 
+# Register pixabay footage provider.
+try:
+    from app.providers.pixabay_footage import PixabayFootage
+    _FOOTAGE["pixabay"] = PixabayFootage
+except ImportError:
+    pass
+
 
 def _select(registry: dict, name: str, kind: str):
     cls = registry.get(name)
@@ -110,6 +117,9 @@ def get_footage_provider(name: str) -> FootageProvider:
             )
         from app.providers.pexels_footage import PexelsFootage
         return PexelsFootage(api_key=key)
+    if name == "pixabay" and "pixabay" in _FOOTAGE:
+        from app.providers.pixabay_footage import PixabayFootage
+        return PixabayFootage(api_key=get_settings().pixabay_api_key)
     return _select(_FOOTAGE, name, "Footage")
 
 

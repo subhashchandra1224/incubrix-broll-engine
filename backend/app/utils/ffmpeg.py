@@ -303,6 +303,45 @@ def burn_captions(src: str, dst: str, srt_path: str, timeout: int = 300) -> None
     _run(cmd, timeout=timeout, label="burn_captions")
 
 
+def download_clip(url: str, dest_path: str, timeout: int = 120,
+                  max_bytes: int = 200 * 1024 * 1024) -> str:
+    """Download a video clip from a URL to dest_path.
+
+    Args:
+        url: direct video download URL.
+        dest_path: local path to save the file.
+        timeout: seconds before the download is abandoned.
+        max_bytes: maximum file size (200 MB default); raises if exceeded.
+
+    Returns the dest_path on success.
+    Raises RuntimeError on failure.
+    """
+    import urllib.request
+    import urllib.error
+    os.makedirs(os.path.dirname(dest_path) or ".", exist_ok=True)
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "broll-engine/1.0"})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            total = 0
+            with open(dest_path, "wb") as fh:
+                while True:
+                    chunk = resp.read(1024 * 256)
+                    if not chunk:
+                        break
+                    total += len(chunk)
+                    if total > max_bytes:
+                        raise RuntimeError(
+                            f"Clip download exceeded {max_bytes // (1024*1024)} MB limit: {url}"
+                        )
+                    fh.write(chunk)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"HTTP {exc.code} downloading clip: {url}") from exc
+    except Exception as exc:
+        raise RuntimeError(f"Download failed for {url}: {exc}") from exc
+    log.info("Downloaded clip: %s -> %s (%d KB)", url, dest_path, os.path.getsize(dest_path) // 1024)
+    return dest_path
+
+
 def generate_silent_audio(out_path: str, duration: float, timeout: int = 30) -> None:
     """Generate a silent AAC audio file of exactly `duration` seconds."""
     ff = get_ffmpeg()

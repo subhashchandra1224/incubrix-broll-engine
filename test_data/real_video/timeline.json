@@ -1,0 +1,90 @@
+{
+  "job_id": "real-video-demo",
+  "total_duration": 7.275,
+  "narration_duration": 7.275,
+  "test_data": false,
+  "scene_count": 3,
+  "scenes": [
+    {
+      "scene_id": "scene_001",
+      "text": "Saving money starts with small decisions.",
+      "start_time": 0.0,
+      "end_time": 2.425,
+      "duration": 2.425,
+      "visual_description": "footage illustrating saving money starts small decisions",
+      "search_query": "saving money starts small decisions",
+      "clip": {
+        "provider": "pixabay",
+        "asset_id": "198753",
+        "source_url": "https://pixabay.com/videos/id-198753/",
+        "download_url": "https://cdn.pixabay.com/video/2024/01/31/198753-908438385_small.mp4",
+        "local_path": "c:\\Users\\subha\\OneDrive\\Desktop\\INC\\scripts\\..\\test_data\\real_video\\clips\\scene_001_198753.mp4",
+        "license_name": "Pixabay Licence",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "Video by olenchic on Pixabay",
+        "commercial_use": true,
+        "ai_generated": false,
+        "test_data": false,
+        "video_path": "c:\\Users\\subha\\OneDrive\\Desktop\\INC\\scripts\\..\\test_data\\real_video\\clips\\scene_001_198753.mp4"
+      },
+      "relevance_score": 0.8,
+      "selection_reason": "Pixabay video for query: 'saving money starts small decisions'",
+      "warnings": []
+    },
+    {
+      "scene_id": "scene_002",
+      "text": "Track your monthly expenses carefully.",
+      "start_time": 2.425,
+      "end_time": 4.446,
+      "duration": 2.021,
+      "visual_description": "footage illustrating track monthly expenses carefully",
+      "search_query": "track monthly expenses carefully",
+      "clip": {
+        "provider": "pixabay",
+        "asset_id": "192357",
+        "source_url": "https://pixabay.com/videos/id-192357/",
+        "download_url": "https://cdn.pixabay.com/video/2023/12/07/192357-892475199_small.mp4",
+        "local_path": "c:\\Users\\subha\\OneDrive\\Desktop\\INC\\scripts\\..\\test_data\\real_video\\clips\\scene_002_192357.mp4",
+        "license_name": "Pixabay Licence",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "Video by D-GM on Pixabay",
+        "commercial_use": true,
+        "ai_generated": false,
+        "test_data": false,
+        "video_path": "c:\\Users\\subha\\OneDrive\\Desktop\\INC\\scripts\\..\\test_data\\real_video\\clips\\scene_002_192357.mp4"
+      },
+      "relevance_score": 0.8,
+      "selection_reason": "Pixabay video for query: 'track monthly expenses carefully'",
+      "warnings": []
+    },
+    {
+      "scene_id": "scene_003",
+      "text": "A clear budget builds long term security.",
+      "start_time": 4.446,
+      "end_time": 7.275,
+      "duration": 2.829,
+      "visual_description": "footage illustrating clear budget builds long term",
+      "search_query": "clear budget builds long term",
+      "clip": {
+        "provider": "pixabay",
+        "asset_id": "321952",
+        "source_url": "https://pixabay.com/videos/id-321952/",
+        "download_url": "https://cdn.pixabay.com/video/2025/12/14/321952_small.mp4",
+        "local_path": "c:\\Users\\subha\\OneDrive\\Desktop\\INC\\scripts\\..\\test_data\\real_video\\clips\\scene_003_321952.mp4",
+        "license_name": "Pixabay Licence",
+        "license_url": "https://pixabay.com/service/license-summary/",
+        "attribution": "Video by vuongphan7 on Pixabay",
+        "commercial_use": true,
+        "ai_generated": false,
+        "test_data": false,
+        "video_path": "c:\\Users\\subha\\OneDrive\\Desktop\\INC\\scripts\\..\\test_data\\real_video\\clips\\scene_003_321952.mp4"
+      },
+      "relevance_score": 0.8,
+      "selection_reason": "Pixabay video for query: 'clear budget builds long term'",
+      "warnings": []
+    }
+  ],
+  "fallbacks": [],
+  "warnings": [],
+  "generated_at": "2026-12-01T07:17:42.541637+00:00"
+}
